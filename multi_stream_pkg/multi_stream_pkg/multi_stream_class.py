@@ -277,6 +277,7 @@ class InferencePublisher(Node):
         nbin=Gst.Bin.new(bin_name)
         if not nbin:
             sys.stderr.write(" Unable to create source bin \n")
+            return None
 
         # Source element for reading from the uri.
         # We will use decodebin and let it figure out the container format of the
@@ -284,6 +285,7 @@ class InferencePublisher(Node):
         uri_decode_bin=Gst.ElementFactory.make("uridecodebin", "uri-decode-bin")
         if not uri_decode_bin:
             sys.stderr.write(" Unable to create uri decode bin \n")
+            return None
         # We set the input uri to the source element
         uri_decode_bin.set_property("uri",uri)
         # Connect to the "pad-added" signal of the decodebin which generates a
@@ -348,6 +350,7 @@ class InferencePublisher(Node):
             source_bin=self.create_source_bin(i, uri_name)
             if not source_bin:
                 sys.stderr.write("Unable to create source bin \n")
+                continue
             self.pipeline.add(source_bin)
             padname="sink_%u" %i
             sinkpad= streammux.get_request_pad(padname)
