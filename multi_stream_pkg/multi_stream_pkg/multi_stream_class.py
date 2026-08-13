@@ -200,7 +200,7 @@ class InferencePublisher(Node):
                         frame_image=cv2.cvtColor(frame_image,cv2.COLOR_RGBA2BGRA)
 
                     save_image = True
-                    frame_image=draw_bounding_boxes(frame_image,obj_meta,obj_meta.confidence)
+                    frame_image=self.draw_bounding_boxes(frame_image,obj_meta,obj_meta.confidence)
                 try:
                     l_obj=l_obj.next
                 except StopIteration:
@@ -224,7 +224,7 @@ class InferencePublisher(Node):
 
         return Gst.PadProbeReturn.OK
 
-    def draw_bounding_boxes(image,obj_meta,confidence):
+    def draw_bounding_boxes(self,image,obj_meta,confidence):
         confidence='{0:.2f}'.format(confidence)
         rect_params=obj_meta.rect_params
         top=int(rect_params.top)
