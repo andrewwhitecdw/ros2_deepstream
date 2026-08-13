@@ -21,8 +21,13 @@
 ################################################################################
 
 import ctypes
+import os
 import sys
-sys.path.append('/opt/nvidia/deepstream/deepstream/lib')
+
+_DEEPSTREAM_LIB_PATH = os.path.normpath('/opt/nvidia/deepstream/deepstream/lib')
+
+if _DEEPSTREAM_LIB_PATH not in (os.path.normpath(p) for p in sys.path):
+    sys.path.append(_DEEPSTREAM_LIB_PATH)
 
 def long_to_int(l):
     value = ctypes.c_int(l & 0xffffffff).value
