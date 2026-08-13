@@ -31,7 +31,6 @@ from vision_msgs.msg import Classification2D, ObjectHypothesis, ObjectHypothesis
 import os
 import sys
 sys.path.append('/opt/nvidia/deepstream/deepstream/lib')
-import platform
 import configparser
 
 import gi
@@ -45,12 +44,9 @@ from common.is_aarch_64 import is_aarch64
 from common.bus_call import bus_call
 from common.FPS import GETFPS
 
-from ctypes import *
-import time
 import math
 import numpy as np
 import cv2
-import os
 fps_streams = {}
 frame_count = {}
 saved_count = {}
