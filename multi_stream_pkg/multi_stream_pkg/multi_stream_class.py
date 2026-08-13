@@ -262,7 +262,7 @@ class InferencePublisher(Node):
     def decodebin_child_added(self,child_proxy,Object,name,user_data):
         print("Decodebin child added:", name, "\n")
         if(name.find("decodebin") != -1):
-            Object.connect("child-added",decodebin_child_added,user_data)
+            Object.connect("child-added",self.decodebin_child_added,user_data)
         if(is_aarch64() and name.find("nvv4l2decoder") != -1):
             print("Seting bufapi_version\n")
             Object.set_property("bufapi-version",True)
