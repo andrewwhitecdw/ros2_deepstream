@@ -71,13 +71,17 @@ PGIE_CLASS_ID_PERSON = 2
 PGIE_CLASS_ID_ROADSIGN = 3
 
 location = os.getcwd() + "/src/ros2_deepstream/config_files/"
-class_obj = (open(location+'object_labels.txt').readline().rstrip('\n')).split(';')
+with open(location+'object_labels.txt') as _f:
+    class_obj = (_f.readline().rstrip('\n')).split(';')
 
-class_color = (open(location+'color_labels.txt').readline().rstrip('\n')).split(';')
+with open(location+'color_labels.txt') as _f:
+    class_color = (_f.readline().rstrip('\n')).split(';')
 
-class_make = (open(location+'make_labels.txt').readline().rstrip('\n')).split(';')
+with open(location+'make_labels.txt') as _f:
+    class_make = (_f.readline().rstrip('\n')).split(';')
 
-class_type = (open(location+'type_labels.txt').readline().rstrip('\n')).split(';')
+with open(location+'type_labels.txt') as _f:
+    class_type = (_f.readline().rstrip('\n')).split(';')
 
 
 class InferencePublisher(Node):
