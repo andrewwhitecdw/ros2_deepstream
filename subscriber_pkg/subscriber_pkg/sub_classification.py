@@ -23,13 +23,8 @@
 import rclpy
 from rclpy.node import Node
 
-from std_msgs.msg import String
-from sensor_msgs.msg import Image
-from sensor_msgs.msg import CameraInfo
 from vision_msgs.msg import Classification2D
 
-import cv2
-import numpy as np
 
 class MinimalSubscriber(Node):
     def __init__(self):
