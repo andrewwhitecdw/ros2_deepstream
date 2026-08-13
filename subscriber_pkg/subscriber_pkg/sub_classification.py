@@ -39,7 +39,6 @@ class MinimalSubscriber(Node):
             'infer_classification',
             self.listener_callback,
             10)
-        self.subscription  # prevent unused variable warning
 
     def listener_callback(self, msg):
         print(msg.results)
