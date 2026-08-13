@@ -26,15 +26,16 @@ from multi_stream_pkg.multi_stream_class import InferencePublisher
 def main(args=None):
     rclpy.init(args=args)
 
-    inference_publisher = InferencePublisher()
-
-    inference_publisher.start_pipeline()
-
-    # Destroy the node explicitly
-    # (optional - otherwise it will be done automatically
-    # when the garbage collector destroys the node object)
-    inference_publisher.destroy_node()
-    rclpy.shutdown()
+    inference_publisher = None
+    try:
+        inference_publisher = InferencePublisher()
+        inference_publisher.start_pipeline()
+    finally:
+        # Always clean up the node and ROS context, even when the
+        # pipeline fails, so we don't leak ROS2 resources.
+        if inference_publisher is not None:
+            inference_publisher.destroy_node()
+        rclpy.shutdown()
 
 if __name__ == '__main__':
     main()
