@@ -51,13 +51,17 @@ PGIE_CLASS_ID_PERSON = 2
 PGIE_CLASS_ID_ROADSIGN = 3
 
 location = os.getcwd() + "/src/ros2_deepstream/config_files/"
-class_obj = (open(location+'object_labels.txt').readline().rstrip('\n')).split(';')
+def _load_labels(label_path):
+    with open(label_path) as f:
+        return f.readline().rstrip('\n').split(';')
 
-class_color = (open(location+'color_labels.txt').readline().rstrip('\n')).split(';')
+class_obj = _load_labels(location+'object_labels.txt')
 
-class_make = (open(location+'make_labels.txt').readline().rstrip('\n')).split(';')
+class_color = _load_labels(location+'color_labels.txt')
 
-class_type = (open(location+'type_labels.txt').readline().rstrip('\n')).split(';')
+class_make = _load_labels(location+'make_labels.txt')
+
+class_type = _load_labels(location+'type_labels.txt')
 
 class InferencePublisher(Node):
     def osd_sink_pad_buffer_probe(self,pad,info,u_data):
