@@ -359,7 +359,7 @@ class InferencePublisher(Node):
                 tracker.set_property('ll-config-file', tracker_ll_config_file)
             if key == 'enable-batch-process' :
                 tracker_enable_batch_process = config.getint('tracker', key)
-                tracker.set_property('enable_batch_process', tracker_enable_batch_process)
+                tracker.set_property('enable-batch-process', tracker_enable_batch_process)
 
         tee = Gst.ElementFactory.make('tee', 'tee')
         queue1 = Gst.ElementFactory.make('queue','infer1')
